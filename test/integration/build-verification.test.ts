@@ -21,8 +21,8 @@ describe('Build Verification', () => {
 
   it('should run build successfully when build script exists', () => {
     copyFixture('minimal-module', tempDir);
-    // minimal-module ships prebuilt dist with no build script; remove it so a real build is required
-    rimrafSync(join(tempDir, 'dist'));
+    // minimal-module ships prebuilt lib with no build script; remove it so a real build is required
+    rimrafSync(join(tempDir, 'lib'));
 
     // Give this copy a build script; other tests rely on the checked-in fixture having none
     writeFileSync(join(tempDir, 'build.js'), 'require("fs").mkdirSync("dist");\nrequire("fs").writeFileSync("dist/index.js", "");\n');

@@ -1,15 +1,15 @@
 {
   "name": "test-minimal-module",
   "version": "1.0.0",
-  "main": "./dist/index.js",
+  "main": "./lib/index.js",
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.js"
     }
   },
   "files": [
-    "dist"
+    "lib"
   ],
   "license": "MIT"
 }
