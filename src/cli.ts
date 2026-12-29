@@ -12,7 +12,9 @@ import { fileURLToPath } from 'url';
 import { CheckPrepublish } from './checker.ts';
 import { loadConfig, mergeConfig } from './config.ts';
 
-const __dirname = dirname(typeof __filename !== 'undefined' ? __filename : fileURLToPath(import.meta.url));
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const __dirname = dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : fileURLToPath(import.meta.url));
 const ERROR_CODE = 21;
 
 function getVersion(): string {
