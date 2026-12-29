@@ -127,9 +127,9 @@ describe('Full Package Verification', () => {
     copyFixture('minimal-module', tempDir);
 
     // Remove dist directory to simulate missing files
-    runCommand('rm -rf dist', tempDir);
+    runCommand('rm -rf lib', tempDir);
 
-    // Run without building (dist/ won't exist)
+    // Run without building (lib/ won't exist)
     const checker = new CheckPrepublish({
       packageDir: tempDir,
       skipBuild: true,
@@ -137,11 +137,11 @@ describe('Full Package Verification', () => {
 
     const result = await checker.check();
 
-    // Should fail because dist/index.js is missing
+    // Should fail because lib/index.js is missing
     assert.equal(result.success, false, 'Should fail when files are missing');
     assert.ok(result.errors.length > 0, 'Should have error messages');
     assert.ok(
-      result.errors.some((e) => stringIncludes(e, 'dist/index.js')),
+      result.errors.some((e) => stringIncludes(e, 'lib/index.js')),
       'Should mention missing file'
     );
   });
@@ -168,7 +168,7 @@ describe('Full Package Verification', () => {
     copyFixture('minimal-module', tempDir);
 
     // Remove dist directory to simulate missing files
-    runCommand('rm -rf dist', tempDir);
+    runCommand('rm -rf lib', tempDir);
 
     const checker = new CheckPrepublish({
       packageDir: tempDir,
@@ -242,7 +242,7 @@ describe('Full Package Verification', () => {
 
   it('should clean up after a packed module that throws on load', async () => {
     copyFixture('minimal-module', tempDir);
-    writeFileSync(join(tempDir, 'dist', 'index.js'), "throw new Error('ncp fixture load failure');\n");
+    writeFileSync(join(tempDir, 'lib', 'index.js'), "throw new Error('ncp fixture load failure');\n");
 
     await assertStep4FailureCleansUp(tempDir, 'test-minimal-module-1.0.0.tgz', 'ncp fixture load failure');
   });
@@ -272,6 +272,6 @@ describe('Full Package Verification', () => {
     assert.ok(result.packageInfo, 'Should have package info');
     assert.equal(result.packageInfo?.name, 'test-minimal-module');
     assert.equal(result.packageInfo?.type, 'module');
-    assert.equal(result.packageInfo?.main, './dist/index.js');
+    assert.equal(result.packageInfo?.main, './lib/index.js');
   });
 });

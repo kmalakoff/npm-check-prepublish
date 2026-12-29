@@ -44,7 +44,7 @@ describe('Module Import', () => {
       assert.equal(installResult.exitCode, 0, `npm install should succeed: ${installResult.stdout}`);
 
       // Load the module using the full path to the require-condition entry
-      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'dist', 'index.js');
+      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'lib', 'index.js');
       const module = (await loadModule(packagePath)) as { hello: (name: string) => string };
 
       // Verify exported function exists and works
@@ -80,7 +80,7 @@ describe('Module Import', () => {
       assert.equal(installResult.exitCode, 0, `npm install should succeed: ${installResult.stdout}`);
 
       // Load the module using the full path to the import-condition entry
-      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'dist', 'index.mjs');
+      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'lib', 'index.mjs');
       const module = (await loadModule(packagePath)) as { hello: (name: string) => string };
 
       // Verify exported function exists and works
@@ -114,7 +114,7 @@ describe('Module Import', () => {
       const installResult = runCommand(`npm install --production ${tarballPath}`, installDir);
       assert.equal(installResult.exitCode, 0, `npm install should succeed: ${installResult.stdout}`);
 
-      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'dist', 'index.js');
+      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'lib', 'index.js');
       const module = (await loadModule(packagePath)) as { hello: (name: string) => string };
 
       // Verify named export works
@@ -146,7 +146,7 @@ describe('Module Import', () => {
       const installResult = runCommand(`npm install --production ${tarballPath}`, installDir);
       assert.equal(installResult.exitCode, 0, `npm install should succeed: ${installResult.stdout}`);
 
-      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'dist', 'index.js');
+      const packagePath = join(installDir, 'node_modules', 'test-minimal-module', 'lib', 'index.js');
       const module = (await loadModule(packagePath)) as Record<string, unknown>;
 
       // Check that module has expected shape
