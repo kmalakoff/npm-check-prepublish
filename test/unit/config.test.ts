@@ -11,7 +11,7 @@ import { assertDeepStrictEqual, stringIncludes } from '../lib/compat.ts';
 import { cleanupTempDir, createTempDir } from '../lib/test-helpers.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
-const FIXTURES = path.join(__dirname, '..', 'fixtures');
+const FIXTURES = path.join(__dirname, '..', 'data');
 
 describe('Config Loader', () => {
   describe('loadConfig', () => {

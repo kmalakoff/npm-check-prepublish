@@ -5,8 +5,8 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { objectValues, stringStartsWith } from './compat.ts';
 import { mkdirpSync, mkdtempSync, rimrafSync } from './fs-compat.ts';
-import loadModule from './lib/loadModule.ts';
-import readJsonFile from './lib/readJsonFile.ts';
+import loadModule from './lib/load-module.ts';
+import readJsonFile from './lib/read-json-file.ts';
 import type { Logger, PackageExportsMap, PackageInfo, VerificationResult, VerifyConfig } from './types.ts';
 
 const EXCLUDED_PATHS = ['src', 'test', '.env'];

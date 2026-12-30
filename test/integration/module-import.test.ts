@@ -6,7 +6,7 @@ import assert from 'assert';
 import { readdirSync } from 'fs';
 import { supportsESM } from 'module-compat';
 import { join } from 'path';
-import loadModule from '../../src/lib/loadModule.ts';
+import loadModule from '../../src/lib/load-module.ts';
 import { arrayFind, arrayIncludes, stringEndsWith } from '../lib/compat.ts';
 import { cleanupTempDir, copyFixture, createTempDir, runCommand } from '../lib/test-helpers.ts';
 

@@ -16,7 +16,7 @@
 
 import { existsSync } from 'fs';
 import { join } from 'path';
-import readJsonFile from './lib/readJsonFile.ts';
+import readJsonFile from './lib/read-json-file.ts';
 import type { VerifyConfig } from './types.ts';
 
 /**

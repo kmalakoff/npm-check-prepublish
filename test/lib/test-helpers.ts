@@ -42,7 +42,7 @@ export function cleanupTempDir(dir: string): void {
  * Copy fixture to temp location
  */
 export function copyFixture(fixtureName: string, destDir: string): void {
-  const fixturePath = path.join(__dirname1, '../fixtures', fixtureName);
+  const fixturePath = path.join(__dirname1, '../data', fixtureName);
   cpSync(fixturePath, destDir, { recursive: true });
 }
 

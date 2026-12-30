@@ -63,7 +63,7 @@ src/
 ├── types.ts           # VerifyConfig, VerificationResult, PackageInfo, Logger
 ├── compat.ts          # String and object fallbacks
 ├── fs-compat.ts       # Temp directory, mkdirp, and remove helpers
-└── lib/loadModule.ts  # Promise wrapper over module-compat's loadModule
+└── lib/load-module.ts  # Promise wrapper over module-compat's loadModule
 ```
 
 ## Non-goals
